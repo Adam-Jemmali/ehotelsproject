@@ -4,6 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>eHotels</title>
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="/templates/assets/styles/tailwind.css">
+    <link rel="stylesheet" href="/templates/assets/styles/animations.css">
+
     <style>
         :root {
             --bg: linear-gradient(160deg, #96c0ea 30%, #f8fafc 55%, #eefbf5 100%);
@@ -117,7 +122,17 @@
     </style>
 </head>
 <body>
-    <div class="container" >
+    <!-- Main Application Container -->
+    <div id="app">
+        <!-- Navigation Area -->
+        <nav id="nav-area"></nav>
+
+        <!-- Hero/Header Area -->
+        <main id="hero-area"></main>
+
+        <!-- Main Content Area -->
+        <section id="content-area">
+            <div class="container" >
         <h1>eHotels </h1>
         <p>Trouvez ,recherchez votre ehotel prefere</p>
         <p>Aller reserver une chambre</p>
@@ -193,9 +208,17 @@
                 <div><label>&nbsp;</label><button id="btn-reservation" type="button">Faite reservation eHotel</button></div>
             </div>
             <div class="result-box" id="reservation-result"></div>
-        </div>
+            </div>
+        </section>
     </div>
 
+    <!-- GSAP Library CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+    <!-- Main Application Script -->
+    <script type="module" src="/templates/assets/js/main.js"></script>
+
+    <!-- Inline Scripts for Current Functionality -->
     <script>
         const qs = (id) => document.getElementById(id);
 
@@ -284,7 +307,7 @@
                     datecheckout: val("r-dateout")
                 };
                 const data = await apiCall("/reservation", "POST", payload);
-                
+
                 const message = `Bonjour Client numero ${data.idclient}!\n\nVotre reservation a ete creee avec succes:\n\n` +
                     `Numero de reservation: ${data.idreservation}\n` +
                     `Votre Numero de Chambre: ${data.numchambre}\n` +
@@ -292,7 +315,7 @@
                     `Check-in: ${data.datecheckin}\n` +
                     `Check-out: ${data.datecheckout}\n\n` +
                     `Merci d'avoir choisi eHotels!`;
-                
+
                 printResult("reservation-result", message, true);
             } catch (err) {
                 printResult("reservation-result", "Veuillez  reseyer a nouveau", false);
