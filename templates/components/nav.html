@@ -1,0 +1,72 @@
+<nav class="bg-white shadow-md sticky top-0 z-50">
+  <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
+    <div class="flex items-center gap-2">
+      <span class="text-2xl">🏨</span>
+      <h1 class="text-xl font-bold text-blue-600">eHotels</h1>
+    </div>
+
+    <div class="hidden md:flex gap-6">
+      <button
+        onclick="window.router('hero')"
+        class="text-gray-700 hover:text-blue-600 font-medium transition-colors"
+      >
+        Home
+      </button>
+      <button
+        onclick="window.router('search')"
+        class="text-gray-700 hover:text-blue-600 font-medium transition-colors"
+      >
+        Search
+      </button>
+      <button
+        onclick="window.router('results')"
+        class="text-gray-700 hover:text-blue-600 font-medium transition-colors"
+      >
+        Results
+      </button>
+    </div>
+
+    <div class="md:hidden">
+      <button class="text-gray-700 hover:text-blue-600" onclick="toggleMobileMenu()">
+        ☰
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile menu -->
+  <div id="mobile-menu" style="display: none;" class="md:hidden bg-gray-50">
+    <button
+      onclick="window.router('hero')"
+      class="block w-full text-left px-4 py-2 text-gray-700 hover:bg-gray-100"
+    >
+      Home
+    </button>
+    <button
+      onclick="window.router('search')"
+      class="block w-full text-left px-4 py-2 text-gray-700 hover:bg-gray-100"
+    >
+      Search
+    </button>
+    <button
+      onclick="window.router('results')"
+      class="block w-full text-left px-4 py-2 text-gray-700 hover:bg-gray-100"
+    >
+      Results
+    </button>
+  </div>
+</nav>
+
+<script>
+function toggleMobileMenu() {
+  const menu = document.getElementById('mobile-menu');
+  if (menu) {
+    menu.style.display = menu.style.display === 'none' ? 'block' : 'none';
+  }
+}
+</script>
+
+<style>
+nav {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+</style>

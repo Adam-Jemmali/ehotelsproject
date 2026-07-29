@@ -1,0 +1,138 @@
+<div class="booking-container">
+  <div class="max-w-2xl mx-auto">
+    <h2 class="text-3xl font-bold mb-8">Complete Your Booking</h2>
+
+    <div class="bg-white rounded-lg shadow-lg p-6 mb-6">
+      <h3 class="text-xl font-semibold mb-4">Hotel Details</h3>
+      <div class="bg-blue-50 p-4 rounded-lg">
+        <p class="text-lg"><strong>Hotel:</strong> <span id="booking-hotel-name">Selected Hotel</span></p>
+        <p class="text-gray-600 mt-2">
+          <strong>Room #:</strong> <span id="booking-room-display">-</span> |
+          <strong>Hotel ID:</strong> <span id="booking-hotel-display">-</span>
+        </p>
+      </div>
+    </div>
+
+    <form id="booking-form" class="bg-white rounded-lg shadow-lg p-6">
+      <div class="mb-6">
+        <h3 class="text-xl font-semibold mb-4">Guest Information</h3>
+
+        <div class="mb-4">
+          <label for="booking-client-id" class="block text-sm font-medium text-gray-700 mb-2">
+            Client ID *
+          </label>
+          <input
+            type="number"
+            id="booking-client-id"
+            required
+            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            placeholder="Enter your client ID"
+          />
+        </div>
+
+        <input type="hidden" id="booking-hotel-id" />
+        <input type="hidden" id="booking-room-number" />
+      </div>
+
+      <div class="mb-6">
+        <h3 class="text-xl font-semibold mb-4">Stay Dates</h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label for="booking-checkin" class="block text-sm font-medium text-gray-700 mb-2">
+              Check-in Date *
+            </label>
+            <input
+              type="date"
+              id="booking-checkin"
+              required
+              class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            />
+          </div>
+
+          <div>
+            <label for="booking-checkout" class="block text-sm font-medium text-gray-700 mb-2">
+              Check-out Date *
+            </label>
+            <input
+              type="date"
+              id="booking-checkout"
+              required
+              class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            />
+          </div>
+        </div>
+      </div>
+
+      <div class="flex gap-4">
+        <button
+          type="button"
+          id="btn-back-to-search"
+          class="flex-1 bg-gray-500 hover:bg-gray-600 text-white font-bold py-3 px-4 rounded-lg transition-colors"
+        >
+          Back to Search
+        </button>
+
+        <button
+          type="button"
+          id="btn-book-confirm"
+          class="flex-1 bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-4 rounded-lg transition-colors"
+        >
+          Confirm Booking
+        </button>
+      </div>
+    </form>
+
+    <div id="booking-result" class="mt-6"></div>
+  </div>
+</div>
+
+<style>
+.booking-container {
+  padding: 40px 20px;
+  min-height: 400px;
+  background: linear-gradient(160deg, #96c0ea 30%, #f8fafc 55%, #eefbf5 100%);
+}
+
+@media (max-width: 768px) {
+  .booking-container {
+    padding: 20px 10px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+#booking-form {
+  animation: slideInUp 0.5s ease-out;
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+</style>
+
+<script>
+// Script to populate hotel details display
+document.addEventListener('componentLoaded', (e) => {
+  if (e.detail.componentName === 'booking') {
+    const hotelId = document.getElementById('booking-hotel-id');
+    const roomNum = document.getElementById('booking-room-number');
+
+    if (hotelId && hotelId.value) {
+      document.getElementById('booking-hotel-display').textContent = hotelId.value;
+    }
+    if (roomNum && roomNum.value) {
+      document.getElementById('booking-room-display').textContent = roomNum.value;
+    }
+  }
+});
+</script>
