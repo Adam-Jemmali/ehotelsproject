@@ -1,5 +1,5 @@
-<nav class="bg-white shadow-md sticky top-0 z-50">
-  <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
+<nav class="sticky top-0 z-50 bg-white shadow-md">
+  <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center w-full">
     <div class="flex items-center gap-2">
       <span class="text-2xl">🏨</span>
       <h1 class="text-xl font-bold text-blue-600">eHotels</h1>
@@ -9,20 +9,23 @@
       <button
         onclick="window.router('hero')"
         class="text-gray-700 hover:text-blue-600 font-medium transition-colors"
+        data-nav-home
       >
-        Home
+        Accueil
       </button>
       <button
         onclick="window.router('search')"
         class="text-gray-700 hover:text-blue-600 font-medium transition-colors"
+        data-nav-search
       >
-        Search
+        Recherche
       </button>
       <button
         onclick="window.router('results')"
         class="text-gray-700 hover:text-blue-600 font-medium transition-colors"
+        data-nav-results
       >
-        Results
+        Résultats
       </button>
     </div>
 
@@ -38,20 +41,23 @@
     <button
       onclick="window.router('hero')"
       class="block w-full text-left px-4 py-2 text-gray-700 hover:bg-gray-100"
+      data-nav-home
     >
-      Home
+      Accueil
     </button>
     <button
       onclick="window.router('search')"
       class="block w-full text-left px-4 py-2 text-gray-700 hover:bg-gray-100"
+      data-nav-search
     >
-      Search
+      Recherche
     </button>
     <button
       onclick="window.router('results')"
       class="block w-full text-left px-4 py-2 text-gray-700 hover:bg-gray-100"
+      data-nav-results
     >
-      Results
+      Résultats
     </button>
   </div>
 </nav>

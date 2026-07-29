@@ -1,111 +1,149 @@
-<div class="booking-container">
+<div class="booking-container py-8 px-4">
   <div class="max-w-2xl mx-auto">
-    <h2 class="text-3xl font-bold mb-8">Complete Your Booking</h2>
+    <h2 class="text-3xl font-bold mb-8 text-gray-900">Finaliser votre réservation</h2>
 
-    <div class="bg-white rounded-lg shadow-lg p-6 mb-6">
-      <h3 class="text-xl font-semibold mb-4">Hotel Details</h3>
-      <div class="bg-blue-50 p-4 rounded-lg">
-        <p class="text-lg"><strong>Hotel:</strong> <span id="booking-hotel-name">Selected Hotel</span></p>
+    <div class="card mb-6">
+      <h3 class="text-xl font-semibold mb-4">Détails de l'hôtel</h3>
+      <div class="bg-blue-50 p-4 rounded-lg border border-blue-200">
+        <p class="text-lg"><strong>Hôtel :</strong> <span id="booking-hotel-name" data-booking-hotel>Hôtel sélectionné</span></p>
         <p class="text-gray-600 mt-2">
-          <strong>Room #:</strong> <span id="booking-room-display">-</span> |
-          <strong>Hotel ID:</strong> <span id="booking-hotel-display">-</span>
+          <strong>Chambre n° :</strong> <span id="booking-room-display" data-booking-room>-</span> |
+          <strong>ID Hôtel :</strong> <span id="booking-hotel-display" data-booking-hotel-id>-</span>
         </p>
       </div>
     </div>
 
-    <form id="booking-form" class="bg-white rounded-lg shadow-lg p-6">
+    <form id="booking-form" class="card">
       <div class="mb-6">
-        <h3 class="text-xl font-semibold mb-4">Guest Information</h3>
+        <h3 class="text-xl font-semibold mb-4">Informations du client</h3>
 
         <div class="mb-4">
-          <label for="booking-client-id" class="block text-sm font-medium text-gray-700 mb-2">
-            Client ID *
+          <label for="booking-client-id" class="label-base">
+            ID Client *
           </label>
           <input
             type="number"
             id="booking-client-id"
             required
-            class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-            placeholder="Enter your client ID"
+            class="input-base"
+            placeholder="Entrez votre ID client"
+            data-booking-input
           />
         </div>
 
-        <input type="hidden" id="booking-hotel-id" />
-        <input type="hidden" id="booking-room-number" />
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+          <div>
+            <label for="booking-room-number" class="label-base">
+              Numéro de chambre
+            </label>
+            <input
+              type="number"
+              id="booking-room-number"
+              class="input-base"
+              placeholder="Numéro de chambre"
+              data-booking-input
+            />
+          </div>
+          <div>
+            <label for="booking-hotel-id" class="label-base">
+              ID Hôtel
+            </label>
+            <input
+              type="number"
+              id="booking-hotel-id"
+              class="input-base"
+              placeholder="ID Hôtel"
+              data-booking-input
+            />
+          </div>
+        </div>
       </div>
 
       <div class="mb-6">
-        <h3 class="text-xl font-semibold mb-4">Stay Dates</h3>
+        <h3 class="text-xl font-semibold mb-4">Dates du séjour</h3>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <label for="booking-checkin" class="block text-sm font-medium text-gray-700 mb-2">
-              Check-in Date *
+            <label for="booking-checkin" class="label-base">
+              Date d'arrivée *
             </label>
             <input
               type="date"
               id="booking-checkin"
               required
-              class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              class="input-base"
+              data-booking-input
             />
           </div>
 
           <div>
-            <label for="booking-checkout" class="block text-sm font-medium text-gray-700 mb-2">
-              Check-out Date *
+            <label for="booking-checkout" class="label-base">
+              Date de départ *
             </label>
             <input
               type="date"
               id="booking-checkout"
               required
-              class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+              class="input-base"
+              data-booking-input
             />
           </div>
         </div>
       </div>
 
-      <div class="flex gap-4">
+      <div class="flex gap-4 flex-col sm:flex-row">
         <button
           type="button"
-          id="btn-back-to-search"
-          class="flex-1 bg-gray-500 hover:bg-gray-600 text-white font-bold py-3 px-4 rounded-lg transition-colors"
+          onclick="window.router('search')"
+          class="btn-secondary font-bold py-3 px-4 flex-1"
         >
-          Back to Search
+          Retour à la recherche
         </button>
 
         <button
           type="button"
-          id="btn-book-confirm"
-          class="flex-1 bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-4 rounded-lg transition-colors"
+          id="btn-reservation"
+          class="btn-success font-bold py-3 px-4 flex-1"
         >
-          Confirm Booking
+          Faire réservation eHotel
         </button>
       </div>
     </form>
 
-    <div id="booking-result" class="mt-6"></div>
+    <div id="reservation-result" class="result-box" style="display: none;"></div>
   </div>
 </div>
 
 <style>
 .booking-container {
-  padding: 40px 20px;
   min-height: 400px;
   background: linear-gradient(160deg, #96c0ea 30%, #f8fafc 55%, #eefbf5 100%);
 }
 
-@media (max-width: 768px) {
-  .booking-container {
-    padding: 20px 10px;
-  }
+.btn-success {
+  background-color: #10b981;
+  color: white;
+  transition: background-color 0.2s;
+}
 
-  .grid {
-    grid-template-columns: 1fr;
-  }
+.btn-success:hover {
+  background-color: #059669;
 }
 
 #booking-form {
   animation: slideInUp 0.5s ease-out;
+}
+
+#reservation-result.ok {
+  background-color: #f0fdf4;
+  border-color: #86efac;
+  color: #166534;
+}
+
+#reservation-result.err {
+  background-color: #fef2f2;
+  border-color: #fca5a5;
+  color: #991b1b;
 }
 
 @keyframes slideInUp {
@@ -116,6 +154,12 @@
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .booking-container {
+    padding: 20px 10px;
   }
 }
 </style>
