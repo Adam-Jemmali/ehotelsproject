@@ -6,7 +6,7 @@
     <title>eHotels</title>
 
     <!-- Stylesheets -->
-    <link rel="stylesheet" href="/templates/assets/styles/tailwind.css">
+    <link rel="stylesheet" href="/templates/assets/styles/output.css">
     <link rel="stylesheet" href="/templates/assets/styles/animations.css">
 
     <style>
@@ -124,203 +124,17 @@
 <body>
     <!-- Main Application Container -->
     <div id="app">
-        <!-- Navigation Area -->
-        <nav id="nav-area"></nav>
+            <!-- Navigation Container -->
+        <nav id="nav-container"></nav>
 
-        <!-- Hero/Header Area -->
-        <main id="hero-area"></main>
-
-        <!-- Main Content Area -->
-        <section id="content-area">
-            <div class="container" >
-        <h1>eHotels </h1>
-        <p>Trouvez ,recherchez votre ehotel prefere</p>
-        <p>Aller reserver une chambre</p>
-
-        <div class="card">
-            <h2>Rechercher votre  chambres avec vos criteres</h2>
-            <div class="row">
-                <div>
-                    <label for="s-datein">Date check-in</label>
-                    <input id="s-datein" type="date">
-                </div>
-                <div>
-                    <label for="s-dateout">Date check-out</label>
-                    <input id="s-dateout" type="date">
-                </div>
-            </div>
-            <div class="row">
-                <div>
-                    <label for="s-capacite">Capacite</label>
-                    <select id="s-capacite">
-                        <option value="">Toutes</option>
-        
-                    </select>
-                </div>
-                <div>
-                    <label for="s-superficie">Superficie (m2)</label>
-                    <input id="s-superficie" type="number" min="0" placeholder="ex: 25">
-                </div>
-            </div>
-            <div class="row">
-                <div>
-                    <label for="s-chaine">Chaine (id)</label>
-                    <input id="s-chaine" type="number" min="1" placeholder="ex: 1">
-                </div>
-                <div>
-                    <label for="s-categorie">Categorie</label>
-                    <select id="s-categorie">
-                        <option value="">Toutes</option>
-                        <option value="1">1 etoile</option>
-                        <option value="2">2 etoiles</option>
-                        <option value="3">3 etoiles</option>
-                        <option value="4">4 etoiles</option>
-                        <option value="5">5 etoiles</option>
-                    </select>
-                </div>
-            </div>
-            <div class="row">
-                <div>
-                    <label for="s-nb">Nombre de chambres au min</label>
-                    <input id="s-nb" type="number" min="1" placeholder="ex: 5">
-                </div>
-                <div>
-                    <label for="s-prix">Prix max</label>
-                    <input id="s-prix" type="number" min="0" placeholder="ex: 180">
-                </div>
-            </div>
-            
-            <div class="result-box" id="search-result">Aucun resultat pour le moment.</div>
-        </div>
-
-        <div class="card">
-            <h2>Reserver une chambre</h2>
-            <div class="row">
-                <div><label for="r-idclient">Id client</label><input id="r-idclient" type="number"></div>
-                <div><label for="r-num">Numero chambre</label><input id="r-num" type="number"></div>
-            </div>
-            <div class="row">
-                <div><label for="r-hotel">Id hotel</label><input id="r-hotel" type="number"></div>
-                <div><label for="r-datein">Date check-in</label><input id="r-datein" type="date"></div>
-            </div>
-            <div class="row">
-                <div><label for="r-dateout">Date check-out</label><input id="r-dateout" type="date"></div>
-                <div><label>&nbsp;</label><button id="btn-reservation" type="button">Faite reservation eHotel</button></div>
-            </div>
-            <div class="result-box" id="reservation-result"></div>
-            </div>
-        </section>
+        <!-- Main View Container (for component-based routing) -->
+        <main id="main-view"></main>
     </div>
 
     <!-- GSAP Library CDN -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
 
-    <!-- Main Application Script -->
+    <!-- Main Application Script (Module) -->
     <script type="module" src="/templates/assets/js/main.js"></script>
-
-    <!-- Inline Scripts for Current Functionality -->
-    <script>
-        const qs = (id) => document.getElementById(id);
-
-        function val(id) {
-            return qs(id).value.trim();
-        }
-
-        async function apiCall(url, method = "GET", data = null) {
-            const options = { method, headers: { "Content-Type": "application/json" } };
-            if (data) {
-                options.body = JSON.stringify(data);
-            }
-            const res = await fetch(url, options);
-            const text = await res.text();
-            let payload = text;
-            try {
-                payload = JSON.parse(text);
-            } catch (_) {
-                // Laisser payload en texte brut si ce n'est pas du JSON.
-            }
-            if (!res.ok) {
-                throw new Error(typeof payload === "string" ? payload : JSON.stringify(payload));
-            }
-            return payload;
-        }
-
-        function printResult(targetId, data, ok = true) {
-            const el = qs(targetId);
-            el.className = "result-box " + (ok ? "ok" : "err");
-            el.textContent = typeof data === "string" ? data : JSON.stringify(data, null, 2);
-        }
-
-        async function runSearch() {
-            const params = new URLSearchParams();
-            const fields = {
-                datecheckin: val("s-datein"),
-                datecheckout: val("s-dateout"),
-                capacite: val("s-capacite"),
-                superficie: val("s-superficie"),
-                chaine: val("s-chaine"),
-                categorie: val("s-categorie"),
-                nombre_chambres: val("s-nb"),
-                prix_max: val("s-prix")
-            };
-
-            Object.entries(fields).forEach(([k, v]) => {
-                if (v !== "") {
-                    params.append(k, v);
-                }
-            });
-
-            try {
-                const data = await apiCall("/recherche-avance?" + params.toString());
-                const rows = data.resultats || [];
-                if (rows.length === 0) {
-                    printResult("search-result", "Aucun resultat.");
-                    return;
-                }
-
-                const head = "<table><thead><tr><th>Hotel</th><th>Id hotel</th><th>No chambre</th><th>Capacite</th><th>Prix</th><th>Categorie</th><th>Chaine</th></tr></thead><tbody>";
-                const body = rows.map((r) =>
-                    `<tr><td>${r.nom_hotel || ""}</td><td>${r.idhotel}</td><td>${r.numchambre}</td><td>${r.capacite || ""}</td><td>${r.prix}</td><td>${r.categorie ?? ""}</td><td>${r.chaine ?? ""}</td></tr>`
-                ).join("");
-                qs("search-result").className = "result-box ok";
-                qs("search-result").innerHTML = head + body + "</tbody></table>";
-            } catch (err) {
-                printResult("search-result", err.message, false);
-            }
-        }
-
-        let timer = null;
-        ["s-datein", "s-dateout", "s-capacite", "s-superficie", "s-chaine", "s-categorie", "s-nb", "s-prix"].forEach((id) => {
-            qs(id).addEventListener("input", () => {
-                clearTimeout(timer);
-                timer = setTimeout(runSearch, 250);
-            });
-        });
-
-        qs("btn-reservation").addEventListener("click", async () => {
-            try {
-                const payload = {
-                    idclient: Number(val("r-idclient")),
-                    numchambre: Number(val("r-num")),
-                    idhotel: Number(val("r-hotel")),
-                    datecheckin: val("r-datein"),
-                    datecheckout: val("r-dateout")
-                };
-                const data = await apiCall("/reservation", "POST", payload);
-
-                const message = `Bonjour Client numero ${data.idclient}!\n\nVotre reservation a ete creee avec succes:\n\n` +
-                    `Numero de reservation: ${data.idreservation}\n` +
-                    `Votre Numero de Chambre: ${data.numchambre}\n` +
-                    `Hotel: ${data.idhotel}\n` +
-                    `Check-in: ${data.datecheckin}\n` +
-                    `Check-out: ${data.datecheckout}\n\n` +
-                    `Merci d'avoir choisi eHotels!`;
-
-                printResult("reservation-result", message, true);
-            } catch (err) {
-                printResult("reservation-result", "Veuillez  reseyer a nouveau", false);
-            }
-        });
-    </script>
 </body>
 </html>

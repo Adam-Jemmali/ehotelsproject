@@ -13,7 +13,7 @@
       </button>
     </div>
 
-    <div id="results-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div id="results-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
       <!-- Hotel cards will be rendered here by JavaScript -->
       <div class="text-center text-gray-500 col-span-full">
         <p>Chargement des résultats...</p>
@@ -28,7 +28,7 @@
   background: linear-gradient(160deg, #96c0ea 30%, #f8fafc 55%, #eefbf5 100%);
 }
 
-#results-container {
+#results-grid {
   margin-top: 20px;
 }
 
@@ -48,7 +48,7 @@
   }
 }
 
-#results-container > div {
+#results-grid > div {
   animation: fadeInUp 0.5s ease-out forwards;
 }
 

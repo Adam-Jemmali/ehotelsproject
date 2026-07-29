@@ -1,6 +1,7 @@
 from datetime import date
 
 from fastapi import FastAPI, Depends, HTTPException, Query, Request
+from fastapi.staticfiles import StaticFiles
 from sqlalchemy.orm import Session
 import models
 from database import SessionLocal, engine, BASE
@@ -16,6 +17,9 @@ from schemas import (
 from fastapi.templating import Jinja2Templates
 
 app = FastAPI()
+
+# Serve static files from templates/assets
+app.mount("/templates", StaticFiles(directory="templates"), name="static")
 BASE.metadata.create_all(bind=engine)
 
 templates = Jinja2Templates(directory="templates")
@@ -33,7 +37,7 @@ def get_db():
 
 
 @app.get("/")
-#ouvrir  html
+#mettre html 
 def ui_home(request: Request):
     return templates.TemplateResponse(request, "index.html")
 
@@ -207,7 +211,7 @@ def update_reservation(idReservation: int, res_update: ReservationUpdate, db: Se
     db.refresh(res)
     return res
 
-# --- DELETE ---
+# 
 @app.delete("/reservation/{idReservation}")
 def delete_reservation(idReservation: int, db: Session = Depends(get_db)):
     res = db.query(models.Reservation).filter(models.Reservation.idreservation == idReservation).first()
