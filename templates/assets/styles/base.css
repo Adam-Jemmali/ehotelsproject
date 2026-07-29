@@ -1,0 +1,109 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Respect prefers-reduced-motion media query for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Global base styles */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-neutral-50 text-neutral-900 font-sans;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-bold;
+  }
+
+  h1 {
+    @apply text-2xl;
+  }
+
+  h2 {
+    @apply text-xl;
+  }
+
+  h3 {
+    @apply text-lg;
+  }
+
+  a {
+    @apply text-primary-500 hover:text-primary-600 transition-colors;
+  }
+
+  button {
+    @apply transition-colors;
+  }
+
+  input,
+  textarea,
+  select {
+    @apply border border-neutral-300 rounded-md px-3 py-2 transition-colors;
+  }
+
+  input:focus,
+  textarea:focus,
+  select:focus {
+    @apply outline-none border-primary-500 ring-2 ring-primary-200;
+  }
+}
+
+/* Component layer for reusable component styles */
+@layer components {
+  .btn-primary {
+    @apply px-4 py-2 bg-primary-500 text-white rounded-md hover:bg-primary-600 transition-colors;
+  }
+
+  .btn-secondary {
+    @apply px-4 py-2 bg-neutral-200 text-neutral-900 rounded-md hover:bg-neutral-300 transition-colors;
+  }
+
+  .btn-success {
+    @apply px-4 py-2 bg-success text-white rounded-md hover:bg-green-600 transition-colors;
+  }
+
+  .btn-error {
+    @apply px-4 py-2 bg-error text-white rounded-md hover:bg-red-600 transition-colors;
+  }
+
+  .card {
+    @apply bg-white rounded-lg shadow-md p-4;
+  }
+
+  .input-field {
+    @apply w-full border border-neutral-300 rounded-md px-3 py-2 focus:outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-200;
+  }
+
+  .badge {
+    @apply inline-block px-2 py-1 rounded-md text-sm font-semibold;
+  }
+
+  .badge-primary {
+    @apply bg-primary-100 text-primary-700;
+  }
+
+  .badge-success {
+    @apply bg-green-100 text-green-700;
+  }
+
+  .badge-error {
+    @apply bg-red-100 text-red-700;
+  }
+}
